@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" class="offline">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <!-- <title>Chrome Dino</title> -->
+  <title>chrome://dino/</title>
+  <!-- <link rel="stylesheet" href="dino.css"> -->
+  <link rel="stylesheet" href="neterror.css">
+  <link rel="stylesheet" href="interstitial_core.css">
+  <link rel="stylesheet" href="interstitial_common.css">
+</head>
+
+<body class="neterror" style="font-family: 'Segoe UI', Tahoma, sans-serif; font-size: 75%">
+  <div id="content">
+    <div id="main-frame-error" class="interstitial-wrapper">
+      <div id="main-content">
+        <div class="icon icon-offline"></div>
+        <div id="main-message">
+          <h1>
+            <span>Premi la barra spaziatrice per giocare</span>
+          </h1>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="offline-resources">
+    <img id="offline-resources-1x" src="images/default_100_percent/offline/100-offline-sprite.png">
+    <img id="offline-resources-2x" src="images/default_200_percent/offline/200-offline-sprite.png">
+    <template id="audio-resources">
+    </template>
+  </div>
+
+  <script>
+    window.loadTimeDataRaw = {
+      "dinoGameA11yAriaLabel": "Gioco Dino, premi la barra spaziatrice per giocare",
+      "dinoGameA11yAriaLabelHybrid": "Gioco del dinosauro, tocca il dinosauro o premi la barra spaziatrice per giocare",
+      "dinoGameA11yAriaLabelKeyboard": "Gioco Dino, premi la barra spaziatrice per giocare",
+      "dinoGameA11yAriaLabelTouch": "Gioco Dino, tocca per giocare",
+      "dinoGameA11yDescription": "Gioco Dino. Un dinosauro pixelato corre in un ambiente desolato schivando cactus e pterodattili. Quando senti un segnale acustico, premi la barra spaziatrice per saltare gli ostacoli.",
+      "dinoGameA11yGameOver": "Game over, il tuo punteggio è $1.",
+      "dinoGameA11yHighScore": "Il tuo punteggio migliore è $1.",
+      "dinoGameA11yJump": "Salta!",
+      "dinoGameA11ySpeedToggle": "Inizia più lentamente",
+      "dinoGameA11yStartGame": "Gioco iniziato.",
+      "dinoGameInstructionsHybrid": "Tocca il dinosauro o premi la barra spaziatrice per giocare",
+      "dinoGameInstructionsKeyboard": "Premi la barra spaziatrice per giocare",
+      "dinoGameInstructionsTouch": "Tocca il dinosauro per giocare",
+      "errorCode": "",
+      "fontfamily": "'Segoe UI', Tahoma, sans-serif",
+      "fontfamilyMd": "'Segoe UI', Tahoma, sans-serif",
+      "fontsize": "75%",
+      "heading": { "msg": "Premi la barra spaziatrice per giocare" },
+      "iconClass": "icon-offline",
+      "isOfflineError": true,
+      "language": "it",
+      "roundedIconsAttribute": "",
+      "textdirection": "ltr",
+      "title": "chrome://dino/",
+      "webuiRoundedIconsAttribute": "webui-rounded-icons",
+      "webuiRoundedIconsEnabled": true
+    };
+  </script>
+
+  <script type="module">
+    import { Runner } from './dino_game/offline.ts';
+    import pressSound from './sounds/button-press.mp3?inline';
+    import hitSound from './sounds/hit.mp3?inline';
+    import reachedSound from './sounds/score-reached.mp3?inline';
+
+    window.Runner = Runner;
+
+    function initDino() {
+      const audioTemplate = document.getElementById('audio-resources');
+      if (audioTemplate) {
+        audioTemplate.innerHTML = `
+          <audio id="offline-sound-press" src="${ pressSound }"></audio>
+          <audio id="offline-sound-hit" src="${ hitSound }"></audio>
+          <audio id="offline-sound-reached" src="${ reachedSound }"></audio>
+        `;
+      }
+
+      Runner.initializeInstance('.interstitial-wrapper');
+      console.log('Dino game initialized');
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initDino);
+    } else {
+      initDino();
+    }
+  </script>
+
+</body>
+
+</html>
